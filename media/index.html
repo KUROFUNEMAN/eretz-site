@@ -90,6 +90,17 @@ section{padding:clamp(90px,12vw,150px) clamp(20px,4vw,56px);position:relative}
 .course p{position:relative;margin:0;color:var(--haze);font-size:15px}
 .go{color:var(--amber);border-bottom:1px solid var(--brass-dim)}
 
+/* 取り扱い商品（新ん泉） */
+.goods{display:grid;grid-template-columns:240px 1fr;gap:40px;align-items:center;margin-top:40px;padding:26px 0;border-bottom:1px solid var(--brass-dim)}
+.goods .lbl{font-size:12px;color:var(--brass)}
+.goods .lbl i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#6fd0ea;margin-right:12px;box-shadow:0 0 0 4px rgba(111,208,234,.18),0 0 12px #6fd0ea;vertical-align:1px}
+.goods .card{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:center}
+.goods .pic{background:#fff;border-radius:10px;padding:10px 12px;display:block}
+.goods .pic img{width:100%;display:block}
+.goods h3{font-family:"Shippori Mincho B1",serif;font-weight:500;font-size:clamp(20px,2.2vw,26px);margin:0 0 4px}
+.goods p{margin:0;color:var(--haze);font-size:15px}
+@media (max-width:900px){.goods{grid-template-columns:1fr;gap:12px}.goods .card{grid-template-columns:1fr;gap:14px}.goods .pic{max-width:320px}}
+
 /* 船団 */
 .fleet{display:grid;grid-template-columns:repeat(3,1fr);border-left:1px solid var(--brass-dim)}
 .ship{border-right:1px solid var(--brass-dim);padding:10px 34px 20px}
@@ -542,6 +553,13 @@ section > .inner{position:relative;z-index:1}
       <li data-i="2"><span class="brg lat"><i></i>225°</span><h3>デザイン／コンサル</h3><p>ホームページなどのウェブデザイン、ロゴや印刷物のデザイン。経営の相談から M&amp;A の交渉まで、AI と発信も。自社で動かしてきた仕組みを、あなたの会社へ。</p></li>
       <li data-i="3"><span class="brg lat"><i></i>315°</span><h3>衣食住</h3><p>着る、食べる、住まう。衣は、服づくりと特別な衣装のデザイン。クロフネマンのロングコートや特殊部隊の衣装、クルー（隊員）たちの制服も手がけています。住まいは、エレツが管理する賃貸の基地 KUROFUNE BASE と、グループの不動産会社 HEADS株式会社が運営するハウスドゥ 福津。 <a class="go" href="#base">KUROFUNE BASE を見る</a>　<a class="go" href="https://fukutsu-housedo.com/" target="_blank" rel="noopener">ハウスドゥ 福津</a></p></li>
     </ul>
+    <div class="goods reveal">
+      <span class="lbl lat"><i></i>PRODUCT</span>
+      <div class="card">
+        <a class="pic" href="/shinsen/"><img src="/img/shinsen_product.png" alt="活水器「新ん泉」THシリーズの図（メーカーの図）" loading="lazy"></a>
+        <div><h3>取り扱い商品｜活水器「新ん泉」</h3><p>アパート・マンション・店舗・施設・ご自宅の、給水管の大元（水道メーター付近）に1台取り付ける水機能改善装置です。カートリッジの交換はいりません。合う型式のお見立て・お見積りは無料、お求め・ご相談は HEADS ハウスドゥ福津へ。 <a class="go" href="/shinsen/">くわしく見る</a></p></div>
+      </div>
+    </div>
   </div>
 </section>
 
