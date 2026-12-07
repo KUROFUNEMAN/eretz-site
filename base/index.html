@@ -54,6 +54,18 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:41;opa
 @media (max-width:600px){.bar img{width:42px;height:42px}.bar .name{font-size:23px}}
 .bar nav{display:flex;gap:26px;font-size:13px;color:var(--haze)}
 .bar nav a:hover{color:var(--amber)}
+/* スマホのメニュー（2026-12-07 本人「右上でタップしたら選べるものをスマホにも」） */
+.navbtn{display:none}
+@media (max-width:900px){
+  .navbtn{display:flex;align-items:center;gap:10px;background:rgba(3,7,15,.55);border:1px solid var(--brass-dim);color:var(--brass);font-family:Michroma,sans-serif;font-size:11px;letter-spacing:.2em;padding:11px 14px;border-radius:2px;cursor:pointer}
+  .navbtn i{position:relative;display:block;width:16px;height:1px;background:currentColor}
+  .navbtn i::before,.navbtn i::after{content:"";position:absolute;left:0;width:16px;height:1px;background:currentColor;transition:transform .25s}
+  .navbtn i::before{top:-5px}.navbtn i::after{top:5px}
+  .bar.open .navbtn i{background:transparent}.bar.open .navbtn i::before{transform:translateY(5px) rotate(45deg)}.bar.open .navbtn i::after{transform:translateY(-5px) rotate(-45deg)}
+  .bar.open nav{display:flex;flex-direction:column;gap:0;position:absolute;top:100%;left:0;right:0;max-height:calc(100vh - 90px);overflow:auto;padding:4px clamp(20px,4vw,56px) 14px;background:rgba(3,7,15,.97);border-bottom:1px solid var(--brass-dim);font-size:16px}
+  .bar.open nav a{padding:11px 0;border-bottom:1px solid var(--brass-dim);color:#fff}
+  .bar.open nav a:last-child{border-bottom:0}
+}
 .sys{font-size:10px;color:var(--brass);opacity:.8}
 .sys .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--signal);margin-right:8px;animation:blink 1.4s steps(2) infinite}
 @keyframes blink{50%{opacity:.15}}
@@ -539,6 +551,7 @@ section > .inner{position:relative;z-index:1}
 <header class="bar">
   <a class="mark" href="#top"><img src="/img/emblem.png" alt=""><span class="name lat">ERETZ</span></a>
   <span class="sys lat"><span class="dot"></span><span id="clock">KOKURA 00:00:00</span></span>
+  <button class="navbtn" type="button" aria-label="メニューを開く" aria-expanded="false"><i></i>MENU</button>
   <nav><a href="#course">航路</a><a href="#fleet">デイサービス</a><a href="#table">食卓</a><a href="#base">BASE</a><a href="#voyager">冒険家</a><a href="#media">取材</a><a href="#signals">クロフネマン</a><a href="#access">アクセス</a><a href="#contact">お問い合わせ</a><a href="#registry">会社概要</a></nav>
 </header>
 
@@ -1290,6 +1303,14 @@ document.querySelectorAll('section').forEach(s=>io.observe(s));
   document.getElementById('guide-form').addEventListener('submit',e=>{e.preventDefault();search(query.value);});
   document.querySelectorAll('#guide-faq button').forEach(b=>b.addEventListener('click',()=>{query.value=b.textContent;search(b.textContent);}));
 })();
+</script>
+<script>
+/* スマホのメニューの開け閉め */
+(()=>{const b=document.querySelector('.bar'),t=b&&b.querySelector('.navbtn');if(!t)return;
+const set=o=>{b.classList.toggle('open',o);t.setAttribute('aria-expanded',o?'true':'false');t.setAttribute('aria-label',o?'メニューを閉じる':'メニューを開く');};
+t.addEventListener('click',()=>set(!b.classList.contains('open')));
+b.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>set(false)));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false);});})();
 </script>
 </body>
 </html>
