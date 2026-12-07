@@ -65,6 +65,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:41;opa
   .bar.open nav{display:flex;flex-direction:column;gap:0;position:absolute;top:100%;left:0;right:0;max-height:calc(100vh - 90px);overflow:auto;padding:4px clamp(20px,4vw,56px) 14px;background:rgba(3,7,15,.97);border-bottom:1px solid var(--brass-dim);font-size:16px}
   .bar.open nav a{padding:11px 0;border-bottom:1px solid var(--brass-dim);color:#fff}
   .bar.open nav a:last-child{border-bottom:0}
+  /* 監査：一番上の飾りが右へはみ出し、スマホでページの幅が約890pxに広がって MENU が画面の外に出ていた */
+  html.navopen #guide-launch{visibility:hidden}
 }
 .sys{font-size:10px;color:var(--brass);opacity:.8}
 .sys .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--signal);margin-right:8px;animation:blink 1.4s steps(2) infinite}
@@ -534,6 +536,7 @@ section > .inner{position:relative;z-index:1}
 @media(max-width:600px){#guide-panel{right:16px;max-height:calc(100dvh - 150px);bottom:128px}#guide-sprite{height:80px}#guide-bubble{width:234px;font-size:16px}}
 @media(max-height:520px){#guide-panel{bottom:12px;max-height:calc(100dvh - 24px)}}
 @media(prefers-reduced-motion:reduce){#guide-hero #guide-sprite{animation:none}#guide-rays{display:none}}
+@media (max-width:900px){.helm{overflow-x:clip}} /* 監査：スマホで一番上の飾りがはみ出し幅が約890pxに広がっていた。後ろの .helm の指定に負けないよう最後に置く */
 </style>
 </head>
 <body>
@@ -1307,7 +1310,7 @@ document.querySelectorAll('section').forEach(s=>io.observe(s));
 <script>
 /* スマホのメニューの開け閉め */
 (()=>{const b=document.querySelector('.bar'),t=b&&b.querySelector('.navbtn');if(!t)return;
-const set=o=>{b.classList.toggle('open',o);t.setAttribute('aria-expanded',o?'true':'false');t.setAttribute('aria-label',o?'メニューを閉じる':'メニューを開く');};
+const set=o=>{b.classList.toggle('open',o);document.documentElement.classList.toggle('navopen',o);t.setAttribute('aria-expanded',o?'true':'false');t.setAttribute('aria-label',o?'メニューを閉じる':'メニューを開く');};
 t.addEventListener('click',()=>set(!b.classList.contains('open')));
 b.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>set(false)));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false);});})();
